@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+    <style>
+        *{margin: 0; padding: 0;}
+
+
+        .hero-film {
+            width: 100%;
+            overflow: hidden;
+        }
+        .film-track {
+            display: flex;
+            width: max-content;
+        }
+        .film-img {
+            display: flex;
+        }
+        .film-cut {
+            /* width: 320px; */
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero-film">
+        <div class="film-track">
+            <div class="film-img">
+                <div class="film-cut"><img src="images/11.png" alt=""></div>
+                <div class="film-cut"><img src="images/22.png" alt=""></div>
+                <div class="film-cut"><img src="images/33.png" alt=""></div>
+                <div class="film-cut"><img src="images/44.png" alt=""></div>
+                
+            </div>
+            <div class="film-img">
+                <div class="film-cut"><img src="images/11.png" alt=""></div>
+                <div class="film-cut"><img src="images/22.png" alt=""></div>
+                <div class="film-cut"><img src="images/33.png" alt=""></div>
+                <div class="film-cut"><img src="images/44.png" alt=""></div>
+                
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const filmLoop = gsap.to(".film-track", {
+            xPercent: -50,   
+            duration: 30,    
+            ease: "none",    
+            repeat: -1      //repeat는 몇번 더 움직일지
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            gap: 100px;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4ef;
+        }
+        .cards {
+            display: flex;
+            gap: 30px;
+        }
+
+        .card{
+            width: 120px;
+            height: 160px;
+            background-color: #0ae448;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cards">
+        <div class="card"></div>
+        <div class="card"></div>
+        <div class="card"></div>
+        <div class="card"></div>
+        <div class="card"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+    <script>
+        gsap.to(".to-box", {
+            x:300, //x,y좌표값 어디로 움직이게 할지
+            rotate:360, //회전
+            duration: 1, //몇초 동안 움직일지 기본값 ease
+            repeat: -1, //추가로 몇번 더 작동할지 정하는 것  무한으로 돌릴거면 -1, 1부터는 시작하고 나서 몇번 더 실행시킬건지
+            yoyo: true, //왔다갔다 하는 효과
+            repeatDelay: 0.3, //동작에 시작과 끝에 딜레이를 주는법
+            ease : "power2.out" //power1~4.out < 시작은 빠르고 끝에서 느리게할 때 1~4강도가 있음 , power.1~4.in < 시작은 느리고 끝에서 빠르게할 때 1~4강도가 있음
+            //power1~4.inOut < 느리게 시작해서 중간에서 빨라지고 끝에서 다시 느려질때 , back.out < 살짝 더 움직였다가 설정한 x,y값에 다시 되돌아옴 버튼이나 팝업에 사용하기 좋음
+            //elastic.out < 용수철처럼 빠르게 흔들리는 효과
+        });
+        //gsap.to, gsap.from, gsap.fromTo
+        //시작 , 끝 , 시작 부터 끝을 정할 수 있는 매서드
+        
+        gsap.from(".card", {
+            y: 100,
+            opacity: 0,
+            duration: 0.8,
+            stagger: {
+                each: 0.05, // 요소와 요소의 간격 초
+                from: "center", //중앙시작 시 center / edges(밖에서부터), end(끝지점에서 부터), random(정말 랜덤) 이렇게 사용가능
+                
+            } // 각 요소가 이전요소가 끝난 직후 약간의 시간차를 두고 시작하게 하기 위해 씀 
+            // stagger 안에 또 객체 생성가능 stagger: {} 로 시작
+        });
+
+        const tl = gsap.timeLine(); //변수 선언해서 어디서든 쓸 수 있게 전역변수로 맹그러서 쓸 수 있다.
+
+        tl.from(".logo", {})
+        .from(".움직일 대상", {어떻게 움직일지 셋팅하는곳}, 포지션) //포지션  "-=0.3" < 로고가 끝난 후에 시작이 되나 -=0.3을 쓰면 0.3초 일찍 동작이 실행이 된다 한마디로 겹치기가 가능한것
+        // "<"  <<전에 했던 것과 동일한 포지션값으로 사용할 때 <사용
+        .from({});  // 이렇게 여러개 사용이 가능하며 쉼표 없이 사용 가능하고 마지막엔 세미콜론으로 마무리 
+
+        .addLabel("text") // 텍스트에 있는 효과가 끝나는 지점에 기준점 설정이 가능 설정 후 "text-=0.3" 이면 기준값에서 부터 0.3 빠르게 시작하라는 의미
+    </script>
+</body>
+</html>

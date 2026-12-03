@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글자들을 독립적으로 움직이게하는 것</title>
+
+    <style>
+        body{
+            margin: 0;
+            place-items: center;
+        }
+
+        .title {
+            font-family: "Inter Tight", sans-serif;
+            font-size: 96px;
+            max-width: 470px;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1 class="title">
+        Learn web animation from zero
+    </h1>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+
+    <script>
+        const split = SplitText.create(".title", {   //변수 할당
+            type: "lines, words, chars",  //문자 타입을 설정하는게 type 그 안에 lines 모든 줄, words 한 단어, chars 문자를 뜻함 그래서 chars를 씀으로 써 단어 하나하나 조종이 가능
+            mask: "words" //각 줄을 작은 창안에 넣어 튀어나온 부분을 숨겨주는 것
+        });
+
+        gsap.from(split.words,{
+            yPercent: 100,  //내 몸 높이의 100%만큼 아래로 내려가 있어라 라는 뜻 그래서 텍스트들이 숨어있다가 나오는 효과로 보여지는것
+            duration: 0.8,
+            ease: "power4.out",
+            stagger: 0.1
+
+        });
+    </script>
+</body>
+</html>

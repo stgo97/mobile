@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+    <style>
+        body {font-family: "pretendard", sans-serif;}
+        * {margin: 0; padding: 0;}
+        li{list-style: none;}
+        section {height: 100vh; background-color: #23282a; color: #fff; display: flex; justify-content: center; align-items: center;}
+
+        .con01 .title{
+            font-size: 120px;
+            text-transform: uppercase; /*모든 영어글자를 대문자로 바꿀때*/
+            line-height: 1.1;
+        }
+        .con01 .title span {-webkit-text-stroke: 2px #b1dd40; color: transparent; display: block;} /*웹킷텍스트스트로크는 */
+
+
+        .con02 ul {
+            display: flex;
+            width: 70%;
+            justify-content: space-between;
+            color: #23282a;
+            font-weight: bold;
+        }
+        .con02 ul li {
+            width: 22%;
+            height: 300px;
+            border-radius: 20px;
+            background-color: red;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .con03 {
+            position: relative;
+            overflow: hidden;
+        }
+        .con03 .contitle {
+            -webkit-text-stroke: 2px #b1dd40;
+            color: transparent;
+            font-size: 120px;
+        }
+        .con03 span {
+            display: block;
+            width: 250px;
+            height: 350px;
+            background-color: antiquewhite;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .con03 span.a{transform: translate(-50%, -50%) rotate(-12deg);}
+        .con03 span.b{background-color: #ffbb33; transform: translate(-50%, -50%) rotate(12deg);}
+        .con03 span.c{background-color: #ffaa88; transform: translate(-50%, -50%) rotate(-15deg)}
+        .con03 span.d{background-color: #ffee33; transform: translate(-50%, -50%) rotate(18deg)}
+        .con03 span.e{background-color: #ff3344; transform: translate(-50%, -50%) rotate(-3deg)}
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <section class="con01">
+            <h1 class="title"><span>GSAP</span>ScrollTrigger</h1>
+        </section>
+        <section class="con02">
+            <ul>
+                <li>car1</li>
+                <li>car2</li>
+                <li>car3</li>
+                <li>car4</li>
+            </ul>
+        </section>
+        <section class="con03">
+            <h1 class="contitle">section 03</h1>
+            <span class="a">card1</span>
+            <span class="b">card2</span>
+            <span class="c">card3</span>
+            <span class="d">card4</span>
+            <span class="e">card5</span>
+        </section>
+
+
+        <script>
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: ".con02 ul",
+                    start: "top 100%",
+                    end: "100% 100%",
+                    scrub: 1,
+                    markers: true
+                }
+            })
+            .to(".con02 li:nth-child(1)", {
+                    y: -400,
+                    duration: 1,
+                    ease: "none",
+                })
+                .to(".con02 li:nth-child(2)", {
+                    y: -400,
+                    duration: 1,
+                    ease: "none"
+                })
+                .to(".con02 li:nth-child(3)", {
+                    y: -400,
+                    duration: 1,
+                    ease: "none"
+                })
+                .to(".con02 li:nth-child(4)", {
+                    y: -400,
+                    duration: 1,
+                    ease: "none"
+                });
+                gsap.timeline({
+                    scrollTrigger: {
+                        trigger: ".con03",
+                        start: "top 60%",
+                        end: "100% 100%",
+                        scrub: 2,
+                        markers: true
+                    }
+                })
+                .fromTo(".con03 span.a", {yPercent: 400},{yPercent: 0})
+                .fromTo(".con03 span.b", {yPercent: 400},{yPercent: 0}, "<0.2")
+                .fromTo(".con03 span.c", {yPercent: 400},{yPercent: 0}, "<0.2")
+                .fromTo(".con03 span.d", {yPercent: 400},{yPercent: 0}, "<0.2")
+                .fromTo(".con03 span.e", {yPercent: 400},{yPercent: 0}, "<0.2")
+
+        </script>
+    </div>
+</body>
+</html>

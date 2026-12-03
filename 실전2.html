@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            padding: 50px; margin: 0;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: #ff6b6b;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+    <script>
+
+        const tl = gsap.timeline();
+        gsap.to(".box", {
+            x : 300,
+            rotation : 360,
+            duration : 2
+        });
+        tl.to(".box", {
+            y : 150,
+            scale : 1.5,
+            backgroundColor : "#4ecdc4",
+            duration : 1
+        });
+    </script>
+</body>
+</html>
